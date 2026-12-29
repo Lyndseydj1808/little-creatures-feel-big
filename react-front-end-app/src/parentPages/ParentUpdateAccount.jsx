@@ -24,7 +24,7 @@ export default function ParentUpdateAccount() {
         setLastName(parentData.lastName);
         setCheckingSession(false);
       } catch (error) {
-        navigate("/parent-login");
+        navigate("/parent-login");//navigates back to parent-login if no parentData is returned. 
       }
     }
     loadParentData();

@@ -151,6 +151,7 @@ export default function About() {
             rel="noreferrer"
             className="social-button github"
           >
+            {/* github icon imported from react icons */}
             <FaGithub />
             GitHub
           </a>
