@@ -41,7 +41,11 @@ export default function ParentUpdateAccount() {
       setFormSubmit(true);
       setFormFeedback("Account updated successfully");
     } catch (error) {
-      setFormFeedback("⚠️ Error updating account. Please try again.");
+      if (error.status === 409) {
+        setFormFeedback("⚠️ An account with that email address already exists.");
+      } else {
+        setFormFeedback("⚠️ Error updating account. Please try again.");
+      }
     }
   };
 

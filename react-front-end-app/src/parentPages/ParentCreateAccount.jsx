@@ -29,9 +29,15 @@ export default function ParentCreateAccount() {
         setFormValidationFeedback("");
       } catch (error) {
         console.error(error);
-        setFormValidationFeedback(
-          "⚠️ Something went wrong creating your account. Please try again.",
-        );
+        if (error.status === 409) {
+          setFormValidationFeedback(
+            "⚠️ An account with that email address already exists.",
+          );
+        } else {
+          setFormValidationFeedback(
+            "⚠️ Something went wrong creating your account. Please try again.",
+          );
+        }
       }
     }
   };
