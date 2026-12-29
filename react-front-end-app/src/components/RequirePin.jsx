@@ -23,6 +23,7 @@ export default function RequirePin() {
   const [resetting, setResetting] = useState(false);
   const [feedback, setFeedback] = useState("");
   const mounted = useRef(false);
+  const [retryCount, setRetryCount] = useState(0); // bumping this re-runs the status check
 
   // Re-checks every time the parent moves to another page in the wing, so a PIN that has
   // timed out (10 minutes of no activity) asks again instead of letting a page half-load.
@@ -41,9 +42,16 @@ export default function RequirePin() {
           setStatus("locked");
           setResetting(false);
         }
-      } catch {
-        // not logged in at all, so send them to log in first
-        if (!cancelled) navigate("/parent-login");
+      } catch (error) {
+        if (cancelled) return;
+        if (error.status === 401) {
+          // the server says nobody is logged in, so send them to log in first
+          navigate("/parent-login");
+        } else {
+          // any other problem (server down, server error): show a message instead of
+          // bouncing to login, which would bounce right back here and spin forever
+          setStatus("error");
+        }
       }
     }
 
@@ -52,7 +60,7 @@ export default function RequirePin() {
     return () => {
       cancelled = true; // ignore the answer if we've moved on before it arrives
     };
-  }, [location.pathname, navigate]);
+  }, [location.pathname, navigate, retryCount]);
 
   // Re-locks when the parent leaves the parent wing entirely (this component unmounts).
   // The setTimeout + mounted flag is for React StrictMode in development, which mounts,
@@ -115,6 +123,27 @@ export default function RequirePin() {
       }
     }
   };
+
+  if (status === "error") {
+    return (
+      <div className="pin-container">
+        <div className="pin-feedback" role="alert">
+          ⚠️ We could not reach the server. Please make sure the backend is
+          running, then try again.
+        </div>
+        <button
+          type="button"
+          className="pin-button"
+          onClick={() => {
+            setStatus("loading");
+            setRetryCount((count) => count + 1);
+          }}
+        >
+          Try Again
+        </button>
+      </div>
+    );
+  }
 
   if (status === "loading") {
     return (

@@ -5,7 +5,10 @@ import useCurrentChild from "../hooks/useCurrentChild";
 import "./MainGames.css";
 
 export default function MainGames() {
+    // read the childId from the URL (e.g. "7" from /games/7)
   const { childId } = useParams();
+  // ask the custom hook for the current child, then safely grab just the name
+  // ?. means "if the child is null (still loading or not found), don't crash, give undefined"
   const childName = useCurrentChild()?.name;
 
   return (
