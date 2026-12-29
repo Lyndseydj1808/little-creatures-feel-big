@@ -7,6 +7,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+// The database itself refuses a second account with the same email
+@Table(uniqueConstraints = @UniqueConstraint(name = "uk_parent_email", columnNames = "email"))
 public class Parent {
     @Id
     @GeneratedValue

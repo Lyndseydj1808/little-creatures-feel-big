@@ -11,7 +11,9 @@ export async function createParent(parentData) {
   });
 
   if (!response.ok) {
-    throw new Error("⚠️ Failed to create account");
+    const error = new Error("⚠️ Failed to create account");
+    error.status = response.status; // 409 = that email already has an account
+    throw error;
   }
 
   const data = await response.json();
@@ -29,7 +31,9 @@ export async function updateParentAccount(updates) {
   });
 
   if (!response.ok) {
-    throw new Error("⚠️ Error updating account.");
+    const error = new Error("⚠️ Error updating account.");
+    error.status = response.status; // 409 = that email already has an account
+    throw error;
   }
 
   const updatedParent = await response.json();

@@ -2,6 +2,7 @@ package com.lyndsey.littlecreatures.little_creatures_backend.controller;
 
 import com.lyndsey.littlecreatures.little_creatures_backend.DTO.ChildRequestDTO;
 import com.lyndsey.littlecreatures.little_creatures_backend.DTO.ChildResponseDTO;
+import com.lyndsey.littlecreatures.little_creatures_backend.exceptions.ChildNotFoundException;
 import com.lyndsey.littlecreatures.little_creatures_backend.model.Child;
 import com.lyndsey.littlecreatures.little_creatures_backend.model.Parent;
 import com.lyndsey.littlecreatures.little_creatures_backend.repository.ChildRepository;
@@ -56,7 +57,8 @@ public class ChildController {
 //}
     @GetMapping("{childId}")
     public ChildResponseDTO getChild(@PathVariable int childId) {
-        Child child = childRepository.findById(childId).orElseThrow();
+        Child child = childRepository.findById(childId)
+                .orElseThrow(() -> new ChildNotFoundException("Child not found"));
 
         ChildResponseDTO response = new ChildResponseDTO();
         response.setChildId(child.getChildId());
@@ -72,7 +74,8 @@ public class ChildController {
     @PutMapping("{childId}")
     public ChildResponseDTO updateChild(@PathVariable int childId, @Valid @RequestBody ChildRequestDTO dto, HttpSession session) {
         pinGuard.requireUnlocked(session);
-        Child existingChild = childRepository.findById(childId).orElseThrow();
+        Child existingChild = childRepository.findById(childId)
+                .orElseThrow(() -> new ChildNotFoundException("Child not found"));
 
         existingChild.setName(dto.getName());
         existingChild.setAge(dto.getAge());
