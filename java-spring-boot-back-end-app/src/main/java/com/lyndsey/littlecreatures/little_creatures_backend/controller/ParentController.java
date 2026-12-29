@@ -16,7 +16,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import com.lyndsey.littlecreatures.little_creatures_backend.exceptions.EmailAlreadyUsedException;
+import com.lyndsey.littlecreatures.little_creatures_backend.exceptions.InvalidLoginException;
 import com.lyndsey.littlecreatures.little_creatures_backend.exceptions.NotLoggedInException;
+import com.lyndsey.littlecreatures.little_creatures_backend.exceptions.ParentNotFoundException;
 import com.lyndsey.littlecreatures.little_creatures_backend.service.PinGuardService;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -39,6 +42,10 @@ public class ParentController {
 
     @PostMapping
     public ParentResponseDTO createParent(@Valid @RequestBody ParentRequestDTO dto) {
+        if (parentRepository.existsByEmail(dto.getEmail())) {
+            throw new EmailAlreadyUsedException("Email already in use");
+        }
+
         Parent parent = new Parent(dto.getEmail(), dto.getPassword(), dto.getFirstName(), dto.getLastName());
         parent = parentRepository.save(parent);
 
@@ -53,7 +60,8 @@ public class ParentController {
 //don't need this....getCurrentParent is the updated secure version....
     @GetMapping("{parentId}")
     public ParentResponseDTO getParent(@PathVariable int parentId) {
-        Parent parent = parentRepository.findById(parentId).orElseThrow();
+        Parent parent = parentRepository.findById(parentId)
+                .orElseThrow(() -> new ParentNotFoundException("Parent not found"));
 
         ParentResponseDTO response = new ParentResponseDTO();
         response.setParentId(parent.getParentId());
@@ -74,7 +82,8 @@ public class ParentController {
             throw new NotLoggedInException("Not logged in");
         }
 
-        Parent parent = parentRepository.findById(parentId).orElseThrow();
+        Parent parent = parentRepository.findById(parentId)
+                .orElseThrow(() -> new NotLoggedInException("Not logged in"));
 
         ParentResponseDTO response = new ParentResponseDTO();
         response.setParentId(parent.getParentId());
@@ -95,7 +104,14 @@ public class ParentController {
 
         pinGuard.requireUnlocked(session);
 
-        Parent existingParent = parentRepository.findById(parentId).orElseThrow();
+        Parent existingParent = parentRepository.findById(parentId)
+                .orElseThrow(() -> new NotLoggedInException("Not logged in"));
+
+        // Only check when the email is changing, or parents could never save their own current email
+        boolean emailIsChanging = !dto.getEmail().equalsIgnoreCase(existingParent.getEmail());
+        if (emailIsChanging && parentRepository.existsByEmail(dto.getEmail())) {
+            throw new EmailAlreadyUsedException("Email already in use");
+        }
 
         existingParent.setEmail(dto.getEmail());
         existingParent.setFirstName(dto.getFirstName());
@@ -121,7 +137,8 @@ public class ParentController {
         }
         pinGuard.requireUnlocked(session);
 
-        Parent existingParent = parentRepository.findById(parentId).orElseThrow();
+        Parent existingParent = parentRepository.findById(parentId)
+                .orElseThrow(() -> new NotLoggedInException("Not logged in"));
 
         existingParent.setPwHash(dto.getPassword());
 
@@ -148,12 +165,13 @@ public class ParentController {
     public ChildResponseDTO createChild(@Valid @RequestBody ChildRequestDTO dto, HttpSession session) {
         Integer parentId = (Integer) session.getAttribute("parentId");
         if (parentId == null) {
-            throw new RuntimeException("Parent not logged in");
+            throw new NotLoggedInException("Not logged in");
         }
 
         pinGuard.requireUnlocked(session);
 
-        Parent parent = parentRepository.findById(parentId).orElseThrow();
+        Parent parent = parentRepository.findById(parentId)
+                .orElseThrow(() -> new NotLoggedInException("Not logged in"));
         Child child = new Child(dto.getName(), dto.getAge(), dto.getStarCount(), dto.getCreatureChoice());
         parent.addChild(child);
         child = childRepository.save(child);
@@ -173,10 +191,10 @@ public class ParentController {
     @PostMapping("login")
     public ParentResponseDTO login(@Valid @RequestBody LoginRequestDTO dto, HttpSession session) {
         Parent parent = parentRepository.findByEmail(dto.getEmail())
-                .orElseThrow(() -> new RuntimeException("Invalid email or password"));
+                .orElseThrow(() -> new InvalidLoginException("Invalid email or password"));
 
         if (!parent.isMatchingPassword(dto.getPassword())) {
-            throw new RuntimeException("Invalid email or password");
+            throw new InvalidLoginException("Invalid email or password");
         }
 
         session.setAttribute("parentId", parent.getParentId());
@@ -199,7 +217,8 @@ public class ParentController {
         if (parentId == null) {
             throw new NotLoggedInException("Not logged in");
         }
-        return parentRepository.findById(parentId).orElseThrow();
+        return parentRepository.findById(parentId)
+                .orElseThrow(() -> new NotLoggedInException("Not logged in"));
     }
 
     // Lets React ask: does this parent have a PIN yet, and is the dashboard unlocked right now?
@@ -285,10 +304,11 @@ public class ParentController {
     public List<ChildResponseDTO> getChildList(HttpSession session) {
         Integer parentId = (Integer) session.getAttribute("parentId");
         if (parentId == null) {
-            throw new RuntimeException("Parent not logged in");
+            throw new NotLoggedInException("Not logged in");
         }
 
-        Parent parent = parentRepository.findById(parentId).orElseThrow();
+        Parent parent = parentRepository.findById(parentId)
+                .orElseThrow(() -> new NotLoggedInException("Not logged in"));
         List<Child> childList = parent.getChildList();
         List<ChildResponseDTO> responseList = new ArrayList<>();
 

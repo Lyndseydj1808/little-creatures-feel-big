@@ -4,7 +4,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 
 public class PinRequestDTO {
-    @NotBlank
+    @NotBlank(message = "PIN is required")
     @Pattern(regexp = "\\d{4}", message = "PIN must be exactly 4 digits")
     private String pin;
 
