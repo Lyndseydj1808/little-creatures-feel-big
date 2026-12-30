@@ -49,6 +49,10 @@
   color: var(--purple);
 }
 
+.dragon-breaths h2 {
+  color: var(--blue);
+}
+
 .game-button {
   background: rgb(
     from var(--bg-lavender) r g b / 0.7

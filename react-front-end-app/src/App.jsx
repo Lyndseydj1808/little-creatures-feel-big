@@ -6,6 +6,7 @@ import ParentDashboard from "./parentPages/ParentDashboard";
 import FeelingFriends from "./games/FeelingFriends/FeelingFriends";
 import MainGames from "./mainPages/MainGames";
 import KindCreatures from "./games/KindCreatures/KindCreatures";
+import DragonBreaths from "./games/DragonBreaths/DragonBreaths";
 import ParentLogin from "./parentPages/ParentLogin";
 import ParentCreateAccount from "./parentPages/ParentCreateAccount";
 import CreateChildAccount from "./parentPages/CreateChildAccount";
@@ -77,6 +78,11 @@ function App() {
               <Route
                 path="/games/kind-creatures/:childId"
                 element={<KindCreatures />}
+              />
+              <Route path="/games/dragon-breaths" element={<DragonBreaths />} />
+              <Route
+                path="/games/dragon-breaths/:childId"
+                element={<DragonBreaths />}
               />
               <Route path="/about" element={<About />} />
             </Route>

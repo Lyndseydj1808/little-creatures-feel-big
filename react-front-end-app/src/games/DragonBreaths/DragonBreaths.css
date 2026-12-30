@@ -1,0 +1,240 @@
+.dragon-breaths-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 90px; /* extra space at the bottom so the footer never covers a button */
+}
+
+.dragon-breaths-container .game-title {
+  color: var(--text-dark);
+  font-size: 40px;
+  background: rgb(from var(--bg-lavender) r g b / 0.7);
+  border: 4px solid var(--text-dark);
+  border-radius: 30px;
+  margin: 0 auto;
+  padding: 12px 20px;
+}
+
+.dragon-breaths-container .game-question {
+  max-width: 700px;
+}
+
+.danny-image {
+  width: clamp(200px, 40vw, 340px);
+  height: auto;
+  border-radius: 12px;
+}
+
+/* PLACEHOLDER: makes happy Danny look gloomy until the real grumpy picture is ready */
+.grumpy-placeholder {
+  filter: grayscale(0.7) brightness(0.85);
+}
+
+.dragon-message {
+  max-width: 700px;
+  font-weight: 700;
+}
+
+.dragon-text,
+.breath-prompt,
+.grown-up-note {
+  background: rgb(from var(--bg-lavender) r g b / 0.85);
+  border-radius: 12px;
+  padding: 8px 16px;
+  margin: 0;
+}
+
+.dragon-text {
+  font-size: 1.3rem;
+}
+
+.breath-prompt {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.grown-up-note {
+  max-width: 500px;
+  font-size: 1rem;
+}
+
+.dragon-button {
+  background: var(--bg-lavender);
+  color: var(--text-dark);
+  border: 4px solid var(--text-dark);
+  border-radius: 30px;
+  min-height: 56px; /* big enough for small fingers */
+  padding: 8px 24px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.start-button {
+  background: var(--green);
+  font-size: 1.8rem;
+}
+
+.dragon-button:hover {
+  transform: scale(1.05);
+}
+
+/* ---- Breathing circle ---- */
+
+/* holds room for the circle at its biggest, so nothing else on the page moves */
+.breath-circle-space {
+  width: 180px;
+  height: 180px;
+}
+
+.breath-circle {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  border: 5px solid white;
+  border-radius: 50%;
+  background: var(--teal);
+  transform: scale(0.5);
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: forwards; /* stay at the last frame instead of jumping back */
+}
+
+.breath-in {
+  animation-name: breathe-in;
+}
+
+.breath-out {
+  animation-name: breathe-out;
+}
+
+@keyframes breathe-in {
+  from {
+    transform: scale(0.5);
+    background: var(--teal);
+  }
+  to {
+    transform: scale(1);
+    background: var(--orange);
+  }
+}
+
+@keyframes breathe-out {
+  from {
+    transform: scale(1);
+    background: var(--orange);
+  }
+  to {
+    transform: scale(0.5);
+    background: var(--teal);
+  }
+}
+
+/* ---- Candles ---- */
+
+.candles {
+  display: flex;
+  gap: 20px;
+}
+
+.candle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.candle-stick {
+  width: 18px;
+  height: 40px;
+  border: 2px solid var(--text-dark);
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    45deg,
+    white 0 6px,
+    var(--bubblegum) 6px 12px
+  );
+}
+
+/* same height, so a candle doesn't move when it goes out */
+.flame,
+.smoke {
+  width: 16px;
+  height: 24px;
+  margin-bottom: 2px;
+}
+
+.flame {
+  background: linear-gradient(var(--yellow), var(--orange));
+  border: 2px solid var(--text-dark);
+  border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+  transform-origin: bottom;
+  animation: flicker 1.2s ease-in-out infinite alternate;
+}
+
+.smoke {
+  border-radius: 50%;
+  background: white;
+  opacity: 0;
+  animation: drift-away 1s ease-out;
+}
+
+@keyframes flicker {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0.85) rotate(3deg);
+  }
+}
+
+@keyframes drift-away {
+  from {
+    opacity: 0.8;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-16px) scale(1);
+  }
+}
+
+/* For people who turned on "reduce motion": the circle stays one size and only changes color */
+@media (prefers-reduced-motion: reduce) {
+  .breath-circle {
+    transform: scale(0.8);
+  }
+
+  .breath-in {
+    animation-name: breathe-in-color;
+  }
+
+  .breath-out {
+    animation-name: breathe-out-color;
+  }
+
+  .flame,
+  .smoke {
+    animation: none;
+  }
+}
+
+@keyframes breathe-in-color {
+  from {
+    background: var(--teal);
+  }
+  to {
+    background: var(--orange);
+  }
+}
+
+@keyframes breathe-out-color {
+  from {
+    background: var(--orange);
+  }
+  to {
+    background: var(--teal);
+  }
+}

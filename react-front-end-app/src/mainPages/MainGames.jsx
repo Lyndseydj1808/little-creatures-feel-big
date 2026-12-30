@@ -70,6 +70,17 @@ export default function MainGames() {
               Can you help the creatures say something kind about themselves?
             </p>
           </Link>
+          <Link
+            className="game-button dragon-breaths"
+            to={
+              childId
+                ? `/games/dragon-breaths/${childId}`
+                : "/games/dragon-breaths"
+            }
+          >
+            <h2>▶️ Dragon Breaths!</h2>
+            <p>Can you help Danny take slow, calm breaths?</p>
+          </Link>
         </div>
       </section>
       <BackButton />
