@@ -1,11 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { getParent, logoutParent } from "../services/parentService";
 import { useNavigate, Link } from "react-router-dom";
 import LoadingSpinner from "../components/LoadingSpinner";
+import AuthContext from "../context/AuthContext";
 import "./ParentDashboard.css";
 
 export default function ParentDashboard() {
   const navigate = useNavigate();
+  const { setAuthValue } = useContext(AuthContext);
   const [checkingSession, setCheckingSession] = useState(true);
   const [logoutFeedback, setLogoutFeedback] = useState("");
 
@@ -14,7 +16,7 @@ export default function ParentDashboard() {
       try {
         await getParent();
         setCheckingSession(false); //if logged in page renders
-      } catch (error) {
+      } catch {
         navigate("/parent-login"); //if not logged in routes to parent-login
       }
     }
@@ -25,8 +27,9 @@ export default function ParentDashboard() {
   const handleLogout = async () => {
     try {
       await logoutParent();
+      setAuthValue(null); // tells the nav bar nobody is logged in anymore
       navigate("/parent-login");
-    } catch (error) {
+    } catch {
       setLogoutFeedback("⚠️ Error logging out");
     }
   };

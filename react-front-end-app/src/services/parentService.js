@@ -1,4 +1,5 @@
 import { API_URL } from "./apiConfig";
+import { createApiError } from "./apiError";
 
 export async function createParent(parentData) {
   const response = await fetch(`${API_URL}/parent`, {
@@ -11,9 +12,7 @@ export async function createParent(parentData) {
   });
 
   if (!response.ok) {
-    const error = new Error("⚠️ Failed to create account");
-    error.status = response.status; // 409 = that email already has an account
-    throw error;
+    throw await createApiError(response, "⚠️ Failed to create account");
   }
 
   const data = await response.json();
@@ -31,9 +30,7 @@ export async function updateParentAccount(updates) {
   });
 
   if (!response.ok) {
-    const error = new Error("⚠️ Error updating account.");
-    error.status = response.status; // 409 = that email already has an account
-    throw error;
+    throw await createApiError(response, "⚠️ Error updating account.");
   }
 
   const updatedParent = await response.json();
@@ -51,7 +48,7 @@ export async function updateParentPassword(update) {
   });
 
     if (!response.ok) {
-    throw new Error("⚠️ Error updating account.");
+    throw await createApiError(response, "⚠️ Error updating account.");
   }
 
   }
@@ -83,7 +80,10 @@ export async function loginParent(credentials) {
   });
 
   if (!response.ok) {
-    throw new Error("⚠️ Email and/or Password is incorrect.");
+    throw await createApiError(
+      response,
+      "⚠️ Email and/or Password is incorrect.",
+    );
   }
 
   const data = await response.json();

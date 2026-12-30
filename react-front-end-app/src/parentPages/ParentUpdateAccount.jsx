@@ -23,7 +23,7 @@ export default function ParentUpdateAccount() {
         setFirstName(parentData.firstName);
         setLastName(parentData.lastName);
         setCheckingSession(false);
-      } catch (error) {
+      } catch {
         navigate("/parent-login");//navigates back to parent-login if no parentData is returned. 
       }
     }
@@ -43,6 +43,8 @@ export default function ParentUpdateAccount() {
     } catch (error) {
       if (error.status === 409) {
         setFormFeedback("⚠️ An account with that email address already exists.");
+      } else if (error.hasFieldErrors) {
+        setFormFeedback(error.message); // the server says exactly what to fix
       } else {
         setFormFeedback("⚠️ Error updating account. Please try again.");
       }

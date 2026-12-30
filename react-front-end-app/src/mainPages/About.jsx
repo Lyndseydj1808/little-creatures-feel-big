@@ -2,12 +2,12 @@ import React from "react";
 import { Link } from "react-router-dom";
 import BackButton from "../components/BackButton";
 import "./About.css";
-import profilePicture from "../assets/images/profile-pic.jpg";
-import unicornHappy from "../assets/images/creatures/unicorn-happy.png";
-import peacockHappy from "../assets/images/creatures/peacock-happy.png";
-import phoenixHappy from "../assets/images/creatures/phoenix-excited.png";
-import llamaHappy from "../assets/images/creatures/llama-happy.png";
-import dragonHappy from "../assets/images/creatures/dragon-happy.png";
+import profilePicture from "../assets/images/profile-pic.webp";
+import unicornHappy from "../assets/images/creatures/unicorn-happy.webp";
+import peacockHappy from "../assets/images/creatures/peacock-happy.webp";
+import phoenixHappy from "../assets/images/creatures/phoenix-excited.webp";
+import llamaHappy from "../assets/images/creatures/llama-happy.webp";
+import dragonHappy from "../assets/images/creatures/dragon-happy.webp";
 import { FaGithub, FaLinkedin, FaEnvelope, FaLaptopCode } from "react-icons/fa";
 
 export default function About() {

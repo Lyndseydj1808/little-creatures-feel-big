@@ -1,5 +1,6 @@
 package com.lyndsey.littlecreatures.little_creatures_backend.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -14,22 +15,29 @@ import java.util.List;
 @Configuration
 public class SecurityConfig {
 
+    // The website addresses allowed to call this API, from application.properties
+    @Value("${app.allowed-origins}")
+    private List<String> allowedOrigins;
+
     // Tells Spring: "Run this method, keep the object it returns, and use it
     // as the app's security rulebook." Spring Security looks for a
     // SecurityFilterChain Bean and uses it to guard every incoming request.
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                // Turn off CSRF protection. Safe for now because there are no
-                // cookie-based logins to hijack, and leaving it on would block
-                // POST/PUT/DELETE requests from the React app.
+                // CSRF is when another website uses a logged-in parent's cookie to send
+                // requests as them. We don't use Spring's CSRF tokens. Instead, the CORS
+                // guest list below does that job: browsers label every cross-site
+                // POST/PUT/DELETE with the website it came from, and Spring refuses (403)
+                // any website that isn't on the list. Two rules keep this safe:
+                // never put "*" on the guest list, and never change data in a GET.
                 .csrf(csrf -> csrf.disable())
 
                 // Turn on CORS using the guest list defined in the method below.
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
 
-                // Authorization rules: let every request through, no login required.
-                // Change this line when you add real authentication.
+                // Let every request reach the controllers. Each controller method checks
+                // the login itself with CurrentParentService, so new endpoints must too.
                 .authorizeHttpRequests(auth -> auth
                         .anyRequest().permitAll()
                 );
@@ -42,7 +50,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:5173"));
+        config.setAllowedOrigins(allowedOrigins);
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);

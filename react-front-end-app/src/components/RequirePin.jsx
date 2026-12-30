@@ -118,6 +118,10 @@ export default function RequirePin() {
       console.error(error);
       if (error.status === 403) {
         setFeedback("⚠️ That password is not correct.");
+      } else if (error.status === 429) {
+        setFeedback(
+          "⚠️ Too many incorrect tries. Please wait 15 minutes and try again.",
+        );
       } else {
         setFeedback("⚠️ Could not reset your PIN. Please try again.");
       }

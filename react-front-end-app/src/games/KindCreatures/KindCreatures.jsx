@@ -70,7 +70,7 @@ export default function KindCreatures() {
   const options = currentCreature.options.map(
     (option /*maps options and handles on click */) => (
       <div key={option.affirmation} className="option-wrapper">
-       <AudioButton audioSrc={option.audio} />
+       <AudioButton audioSrc={option.audio} label={option.affirmation} />
         <button
           className="option-button"
           onClick={() => handleAnswer(option)}
@@ -86,7 +86,7 @@ export default function KindCreatures() {
     <div className="kind-creatures-container">
       <h1 className="game-title">Kind Creatures!</h1>
       <h2 className="game-question">
-        <AudioButton audioSrc={currentCreature.questionAudio} />
+        <AudioButton audioSrc={currentCreature.questionAudio} label="the question" />
         {`Help ${currentCreature.name} the ${currentCreature.creature} feel amazing! Pick something kind to say!`}
         {/*uses string interpolation to incorporate current creature info*/}
       </h2>

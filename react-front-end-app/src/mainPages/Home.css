@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   gap: 50px;
-  background-image: url("../assets/images/lcfb-background-5.png");
+  background-image: url("../assets/images/lcfb-background-5.webp");
   background-size: cover;
   background-position: center top; /* anchor to the top so the title never gets cropped */
   background-repeat: no-repeat;

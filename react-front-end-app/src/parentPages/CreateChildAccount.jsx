@@ -28,7 +28,9 @@ export default function CreateChildAccount() {
       } catch (error) {
         console.error(error);
         setFormValidationFeedback(
-          "⚠️ Something went wrong creating your account. Please try again.",
+          error.hasFieldErrors
+            ? error.message // the server says exactly what to fix
+            : "⚠️ Something went wrong creating your account. Please try again.",
         );
       }
     }

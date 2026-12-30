@@ -1,4 +1,5 @@
 import { API_URL } from "./apiConfig";
+import { createApiError } from "./apiError";
 
 export async function createChild(childData) {
   const response = await fetch(`${API_URL}/parent/child`, {
@@ -11,7 +12,7 @@ export async function createChild(childData) {
   });
 
   if (!response.ok) {
-    throw new Error("⚠️ Failed to create account");
+    throw await createApiError(response, "⚠️ Failed to create account");
   }
 
   const data = await response.json();
@@ -46,7 +47,7 @@ export async function updateChildAccount(childId, updates) {
   });
 
   if (!response.ok) {
-    throw new Error("⚠️ Error updating child account.");
+    throw await createApiError(response, "⚠️ Error updating child account.");
   }
 
   const updatedChild = await response.json();

@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "./Home.css";
-import mobileImage from "../assets/images/lcfb-background-2.png"
+import mobileImage from "../assets/images/lcfb-background-2.webp"
 
 export default function Home() {
   return (

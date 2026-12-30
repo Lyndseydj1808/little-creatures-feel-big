@@ -14,7 +14,7 @@ export default function AuthProvider({ children }) {
       try {
         const parentData = await getParent();
         setAuthValue(parentData); // broadcast the real parent data
-      } catch (error) {
+      } catch {
         setAuthValue(null); // nobody's logged in, broadcast null instead
       }
     }

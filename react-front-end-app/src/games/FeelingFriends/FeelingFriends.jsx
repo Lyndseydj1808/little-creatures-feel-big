@@ -111,7 +111,7 @@ export default function FeelingFriends() {
       option /*maps through the options in my array to display all options */,
     ) => (
       <div className="option-button-container" key={option}>
-        <AudioButton audioSrc={feelingEmojis[option].audio} />
+        <AudioButton audioSrc={feelingEmojis[option].audio} label={option} />
         <button
           className="option-button"
           onClick={() =>
@@ -129,7 +129,7 @@ export default function FeelingFriends() {
     <div className="feeling-friends-container">
       <h1 className="game-title">Feeling Friends!</h1>
       <h2 className="game-question">
-        <AudioButton audioSrc={currentQuestion.questionAudio} />
+        <AudioButton audioSrc={currentQuestion.questionAudio} label="the question" />
         How do you think {currentQuestion.name} the {currentQuestion.creature}{" "}
         is feeling right now?
       </h2>

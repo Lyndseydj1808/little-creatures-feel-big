@@ -1,17 +1,20 @@
-import { React, useState } from "react";
+import React, { useContext, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { deleteParentAccount } from "../services/parentService";
+import AuthContext from "../context/AuthContext";
 import "./DeleteParent.css";
 
 export default function DeleteParent() {
   const navigate = useNavigate();
+  const { setAuthValue } = useContext(AuthContext);
   const [deleteFeedback, setDeleteFeedback] = useState("");
 
   const handleDelete = async () => {
     try {
       await deleteParentAccount();
+      setAuthValue(null); // tells the nav bar nobody is logged in anymore
       navigate("/parent-login");
-    } catch (error) {
+    } catch {
       setDeleteFeedback("⚠️ Error deleting account");
     }
   };

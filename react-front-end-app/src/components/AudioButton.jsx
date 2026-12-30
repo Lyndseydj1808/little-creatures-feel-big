@@ -1,8 +1,9 @@
 import React from 'react'
-import './audioButton.css'
+import './AudioButton.css'
 
 //audio button component to play audio on click
-export default function AudioButton({audioSrc}) {
+//label tells screen readers what will be read aloud, since the button only shows an emoji
+export default function AudioButton({audioSrc, label}) {
 
     
     const handlePlay = () => {
@@ -12,7 +13,7 @@ export default function AudioButton({audioSrc}) {
 
     return (
         <div>
-            <button className="audio-button" onClick={handlePlay}>
+            <button className="audio-button" onClick={handlePlay} aria-label={`Hear: ${label}`}>
                 🔊
             </button>
         </div>

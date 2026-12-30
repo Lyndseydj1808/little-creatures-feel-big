@@ -13,7 +13,7 @@ public class ChildRequestDTO {
     @Max(value = 17, message = "Age must be at most 17")
     private int age;
     @Min(value = 0, message = "Star count cannot be negative")
-    private int starCount;
+    private Integer starCount; // optional: null means "not sent"
     @NotBlank(message = "Creature choice is required")
     @Size(max = 255, message = "Creature choice must be at most 255 characters long")
     private String creatureChoice;
@@ -34,11 +34,11 @@ public class ChildRequestDTO {
         this.age = age;
     }
 
-    public int getStarCount() {
+    public Integer getStarCount() {
         return starCount;
     }
 
-    public void setStarCount(int starCount) {
+    public void setStarCount(Integer starCount) {
         this.starCount = starCount;
     }
 

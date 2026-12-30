@@ -2,18 +2,42 @@ import React from "react";
 import { Link, useParams } from "react-router-dom";
 import BackButton from "../components/BackButton";
 import useCurrentChild from "../hooks/useCurrentChild";
+import unicorn from "../assets/images/creatures/unicorn-happy.webp";
+import dragon from "../assets/images/creatures/dragon-happy.webp";
+import llama from "../assets/images/creatures/llama-happy.webp";
+import peacock from "../assets/images/creatures/peacock-happy.webp";
+import phoenix from "../assets/images/creatures/phoenix-excited.webp";
 import "./MainGames.css";
+
+//matches the creature choices on the child account form
+const creatureImages = {
+  Unicorn: unicorn,
+  Dragon: dragon,
+  Llama: llama,
+  Peacock: peacock,
+  Phoenix: phoenix,
+};
 
 export default function MainGames() {
     // read the childId from the URL (e.g. "7" from /games/7)
   const { childId } = useParams();
   // ask the custom hook for the current child, then safely grab just the name
   // ?. means "if the child is null (still loading or not found), don't crash, give undefined"
-  const childName = useCurrentChild()?.name;
+  const child = useCurrentChild();
+  const childName = child?.name;
+  const creatureImage = creatureImages[child?.creatureChoice];
 
   return (
     <div className="main-games-container">
       <header className="main-games-header">
+        {/*shows the creature picked for this child (guests don't have one)*/}
+        {creatureImage && (
+          <img
+            className="chosen-creature"
+            src={creatureImage}
+            alt={`${childName}'s ${child.creatureChoice}`}
+          />
+        )}
         <h1 className="games-title">
           {childName
             ? `Hi ${childName}! Choose your game!`

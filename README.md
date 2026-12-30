@@ -13,6 +13,7 @@ Little Creatures Feel Big is an educational and enrichment app for children from
 - **Kind Creatures:** help a creature feel amazing by choosing the right affirmation, with voice audio for every option
 - **Feeling Friends:** explore and identify feelings using emojis paired with recorded audio
 - **Parent accounts:** secure registration and login with BCrypt password hashing and session-based authentication
+- **Parent PIN:** a 4-digit PIN keeps little ones out of the parent dashboard
 - **Child profiles:** parents can create, view, update, and delete child profiles
 - **Guest mode:** try the games without creating an account
 - **Custom voice recordings:** all audio was recorded and edited by the developer
@@ -44,9 +45,9 @@ Make sure you have these installed:
 ### 1. Set up the backend
 
 ```bash
-# Clone the backend repo
-git clone https://github.com/Lyndseydj1808/little-creatures-backend.git
-cd little-creatures-backend
+# Clone the repo, then go into the backend folder
+git clone https://github.com/Lyndseydj1808/little-creatures-feel-big.git
+cd little-creatures-feel-big/java-spring-boot-back-end-app
 ```
 
 **Create the database.** Make sure MySQL is running, then open it and run:
@@ -79,21 +80,44 @@ The backend runs at `http://localhost:8080`. The tables are created automaticall
 
 ### 2. Set up the frontend
 
-Open a **second terminal window**:
+Open a **second terminal window** in the `little-creatures-feel-big` folder you cloned in step 1:
 
 ```bash
-# Clone the frontend repo
-git clone https://github.com/Lyndseydj1808/unit-1-project-Lyndsey-C
-cd unit-1-project-Lyndsey-C
+cd react-front-end-app
 
 # Install dependencies
 npm install
+
+# Create your .env file, which tells the frontend where the backend is (VITE_API_URL)
+cp .env.example .env
 
 # Start the development server
 npm run dev
 ```
 
 Open the link Vite prints in your terminal (usually `http://localhost:5173`) and the app should load. If the parent login or child profile pages say "Failed to fetch," check that the backend from step 1 is still running.
+
+### Running the tests
+
+From the `java-spring-boot-back-end-app` folder. The tests use a temporary in-memory database, so MySQL doesn't need to be running:
+
+```bash
+./mvnw test
+```
+
+### Settings for deployment
+
+Nothing here is needed to run the app locally. When deploying, set these environment variables for the backend:
+
+| Variable | What it's for | Default |
+| --- | --- | --- |
+| `db_url` | Database address | `jdbc:mysql://localhost:3306/little_creatures_db` |
+| `allowed_origins` | Website addresses allowed to call the backend, separated by commas | `http://localhost:5173` |
+| `cookie_same_site` | Set to `none` if the frontend and backend are on different domains | `lax` |
+| `cookie_secure` | Set to `true` when the backend uses HTTPS (required with `none`) | `false` |
+| `show_sql` | Set to `true` to print every database query | `false` |
+
+For the frontend, set `VITE_API_URL` to the backend's address before running `npm run build`.
 
 ## Wireframes
 

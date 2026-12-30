@@ -1,7 +1,6 @@
-import { React, useState } from "react";
+import React, { useState } from "react";
 import { useNavigate, Link, useParams } from "react-router-dom";
 import { deleteChildAccount } from "../services/childService";
-import { getChildAccounts } from "../services/childService";
 
 export default function DeleteChild() {
   const { childId } = useParams();
@@ -10,11 +9,9 @@ export default function DeleteChild() {
 
   const handleDelete = async () => {
     try {
-      const allChildren = await getChildAccounts(); //gets the list of children
-      const child = allChildren.find((c) => c.childId === Number(childId)); //finds the child account from the list that matches
       await deleteChildAccount(childId);
       navigate("/child-accounts");
-    } catch (error) {
+    } catch {
       setDeleteFeedback("⚠️ Error deleting account");
     }
   };

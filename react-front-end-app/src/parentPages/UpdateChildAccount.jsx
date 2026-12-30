@@ -24,7 +24,7 @@ export default function UpdateChildAccount() {
         } else {
           setFormFeedback("⚠️ We couldn't find that account.")
         }
-      } catch (error) {
+      } catch {
         setFormFeedback("⚠️ Error loading account. Please try again.");
       } finally {
           setCheckingSession(false);//always stops the spinner
@@ -43,7 +43,11 @@ export default function UpdateChildAccount() {
       setFormSubmit(true);
       setFormFeedback("Account updated successfully");
     } catch (error) {
-      setFormFeedback("⚠️ Error updating account. Please try again.");
+      setFormFeedback(
+        error.hasFieldErrors
+          ? error.message // the server says exactly what to fix
+          : "⚠️ Error updating account. Please try again.",
+      );
     }
   };
 

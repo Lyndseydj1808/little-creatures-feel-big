@@ -8,6 +8,14 @@
   padding: 20px;
 }
 
+.chosen-creature {
+  width: 150px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+}
+
 .game-buttons {
   display: flex;
   flex-direction: row;

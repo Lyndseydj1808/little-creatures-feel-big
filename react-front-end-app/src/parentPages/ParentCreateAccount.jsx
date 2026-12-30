@@ -33,6 +33,8 @@ export default function ParentCreateAccount() {
           setFormValidationFeedback(
             "⚠️ An account with that email address already exists.",
           );
+        } else if (error.hasFieldErrors) {
+          setFormValidationFeedback(error.message); // the server says exactly what to fix
         } else {
           setFormValidationFeedback(
             "⚠️ Something went wrong creating your account. Please try again.",

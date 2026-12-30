@@ -18,7 +18,11 @@ export default function ParentUpdatePassword() {
       setFormFeedback("Password updated successfully");
       setPassword("");
     } catch (error) {
-      setFormFeedback("⚠️ Error updating password. Please try again.");
+      setFormFeedback(
+        error.hasFieldErrors
+          ? error.message // the server says exactly what to fix
+          : "⚠️ Error updating password. Please try again.",
+      );
     }
   };
 

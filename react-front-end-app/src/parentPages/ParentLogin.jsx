@@ -24,7 +24,7 @@ export default function ParentLogin() {
       try {
         await getParent();
         navigate("/parent-dashboard"); //if logged in routes to parent-dashboard
-      } catch (error) {
+      } catch {
         setCheckingSession(false); //if not logged in, page renders
       }
     }
@@ -44,7 +44,13 @@ export default function ParentLogin() {
         navigate("/parent-dashboard");
       } catch (error) {
         console.error(error);
-        setFeedback("⚠️ Login failed. Please try again.");
+        if (error.status === 429) {
+          setFeedback(
+            "⚠️ Too many incorrect tries. Please wait 15 minutes and try again.",
+          );
+        } else {
+          setFeedback("⚠️ Login failed. Please try again.");
+        }
       }
     }
   };

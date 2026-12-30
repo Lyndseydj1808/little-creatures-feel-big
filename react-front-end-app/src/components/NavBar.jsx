@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import logo from "../assets/images/lcfb-nav-image.jpg";
+import logo from "../assets/images/lcfb-nav-image.webp";
 import "./NavBar.css";
 import { useContext, useState } from "react";
 import AuthContext from "../context/AuthContext";
@@ -25,6 +25,8 @@ export default function NavBar() {
         <button
           className="hamburger-icon"
           type="button"
+          aria-label="Menu"
+          aria-expanded={isMenuOpen}
           onClick={() => setIsMenuOpen(!isMenuOpen)}
         >
           ☰
