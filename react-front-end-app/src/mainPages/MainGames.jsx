@@ -81,6 +81,15 @@ export default function MainGames() {
             <h2>▶️ Dragon Breaths!</h2>
             <p>Can you help Danny take slow, calm breaths?</p>
           </Link>
+          <Link
+            className="game-button mermaid-song"
+            to={
+              childId ? `/games/mermaid-song/${childId}` : "/games/mermaid-song"
+            }
+          >
+            <h2>▶️ Mermaid Song!</h2>
+            <p>Can you sing a song for the mermaid?</p>
+          </Link>
         </div>
       </section>
       <BackButton />

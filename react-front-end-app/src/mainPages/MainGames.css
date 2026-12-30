@@ -53,6 +53,10 @@
   color: var(--blue);
 }
 
+.mermaid-song h2 {
+  color: var(--purple);
+}
+
 .game-button {
   background: rgb(
     from var(--bg-lavender) r g b / 0.7

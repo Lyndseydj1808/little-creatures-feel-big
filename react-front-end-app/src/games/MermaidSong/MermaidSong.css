@@ -1,0 +1,204 @@
+.mermaid-song-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px 90px; /* extra space at the bottom so the footer never covers a button */
+}
+
+.mermaid-song-container .game-title {
+  color: var(--text-dark);
+  font-size: 40px;
+  background: rgb(from var(--bg-lavender) r g b / 0.7);
+  border: 4px solid var(--text-dark);
+  border-radius: 30px;
+  margin: 0 auto;
+  padding: 12px 20px;
+}
+
+.mermaid-picture {
+  font-size: 110px;
+  line-height: 1.2;
+}
+
+.mermaid-message,
+.mermaid-song-container .grown-up-note {
+  background: rgb(from var(--bg-lavender) r g b / 0.85);
+  border-radius: 12px;
+  padding: 8px 16px;
+  margin: 0;
+}
+
+.mermaid-message {
+  max-width: 600px;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.mermaid-song-container .grown-up-note {
+  max-width: 500px;
+  font-size: 1rem;
+}
+
+/* ---- Buttons: all big enough for small fingers ---- */
+
+.shell-button,
+.singer,
+.mermaid-button {
+  background: var(--bg-lavender);
+  color: var(--text-dark);
+  border: 4px solid var(--text-dark);
+  border-radius: 30px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.shell-button {
+  background: var(--bubblegum);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 40px;
+  font-size: 1.6rem;
+}
+
+.shell-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.shell-picture {
+  font-size: 70px;
+  line-height: 1.2;
+}
+
+.mermaid-button {
+  min-height: 56px;
+  padding: 8px 24px;
+  font-size: 1.3rem;
+}
+
+.mermaid-button-row,
+.singers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.singer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 200px;
+  padding: 12px;
+  font-size: 1.1rem;
+}
+
+.singer-picture {
+  font-size: 80px;
+  line-height: 1.2;
+}
+
+.singer-name {
+  font-size: 1.5rem;
+}
+
+.singer.singing {
+  background: var(--yellow);
+}
+
+.shell-button:hover:enabled,
+.singer:hover,
+.mermaid-button:hover {
+  transform: scale(1.05);
+}
+
+/* On phones: picture beside the words, so all three singers fit on the screen */
+@media (max-width: 480px) {
+  .singer {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    align-items: center;
+    width: 300px;
+    padding: 4px 12px;
+  }
+
+  .singer-picture {
+    grid-row: span 2; /* the picture sits next to both lines of words */
+    font-size: 60px;
+  }
+}
+
+/* ---- Movement ---- */
+
+.singer.singing .singer-picture,
+.mermaid-picture.listening {
+  animation: wiggle 0.8s ease-in-out infinite alternate;
+}
+
+.song-time {
+  width: min(300px, 80vw);
+  height: 16px;
+  border: 3px solid var(--text-dark);
+  border-radius: 8px;
+  background: white;
+  overflow: hidden;
+}
+
+.song-time-left {
+  height: 100%;
+  background: var(--purple);
+  transform-origin: left;
+  animation: run-out linear forwards;
+}
+
+.bubbles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none; /* taps go through the bubbles to the buttons */
+}
+
+.bubble {
+  position: absolute;
+  bottom: -60px;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: rgb(from var(--bg-sky) r g b / 0.5);
+  animation: float-up 5s ease-in infinite;
+}
+
+@keyframes wiggle {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes run-out {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes float-up {
+  to {
+    transform: translateY(-110vh);
+  }
+}
+
+/* For people who turned on "reduce motion": no bubbles or wiggling.
+   The yellow card and "Singing!" words still show who is singing. */
+@media (prefers-reduced-motion: reduce) {
+  .bubbles {
+    display: none;
+  }
+
+  .singer.singing .singer-picture,
+  .mermaid-picture.listening {
+    animation: none;
+  }
+}
