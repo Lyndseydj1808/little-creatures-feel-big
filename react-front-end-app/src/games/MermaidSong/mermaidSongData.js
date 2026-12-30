@@ -1,11 +1,15 @@
+import mermaid from "../../assets/images/creatures/mermaid.webp";
+import seahorse from "../../assets/images/creatures/seahorse.webp";
+import whale from "../../assets/images/creatures/whale.webp";
+
+export const mermaidImage = mermaid;
 export const MAX_SONG_SECONDS = 30;
 
 //speed works like a record player: faster sounds high and squeaky, slower sounds deep. 1 is normal.
-//PLACEHOLDER ART: emoji for now. There is no seahorse emoji, so a horse stands in.
 export const singers = [
-  { id: "mermaid", name: "Mermaid", picture: "🧜‍♀️", sounds: "Just like you!", speed: 1 },
-  { id: "seahorse", name: "Seahorse", picture: "🐴", sounds: "High and squeaky!", speed: 1.5 },
-  { id: "whale", name: "Whale", picture: "🐳", sounds: "Low and slow!", speed: 0.7 },
+  { id: "mermaid", name: "Mermaid", image: mermaid, sounds: "Just like you!", speed: 1 },
+  { id: "seahorse", name: "Seahorse", image: seahorse, sounds: "High and squeaky!", speed: 1.5 },
+  { id: "whale", name: "Whale", image: whale, sounds: "Low and slow!", speed: 0.7 },
 ];
 
 export const problemMessages = {

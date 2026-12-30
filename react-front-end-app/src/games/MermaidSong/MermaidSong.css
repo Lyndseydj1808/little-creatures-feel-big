@@ -17,8 +17,9 @@
 }
 
 .mermaid-picture {
-  font-size: 110px;
-  line-height: 1.2;
+  width: clamp(200px, 40vw, 340px);
+  height: auto;
+  border-radius: 12px;
 }
 
 .mermaid-message,
@@ -95,9 +96,13 @@
   font-size: 1.1rem;
 }
 
+/* a round picture cut from the wide one */
 .singer-picture {
-  font-size: 80px;
-  line-height: 1.2;
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  object-position: 45% top; /* keeps every singer's face in the circle */
+  border-radius: 50%;
 }
 
 .singer-name {
@@ -126,15 +131,19 @@
 
   .singer-picture {
     grid-row: span 2; /* the picture sits next to both lines of words */
-    font-size: 60px;
+    width: 72px;
+    height: 72px;
   }
 }
 
 /* ---- Movement ---- */
 
-.singer.singing .singer-picture,
-.mermaid-picture.listening {
+.singer.singing .singer-picture {
   animation: wiggle 0.8s ease-in-out infinite alternate;
+}
+
+.mermaid-picture.listening {
+  animation: sway 1.2s ease-in-out infinite alternate; /* gentler, because the picture is big */
 }
 
 .song-time {
@@ -175,6 +184,15 @@
   }
   to {
     transform: rotate(8deg);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2deg);
   }
 }
 

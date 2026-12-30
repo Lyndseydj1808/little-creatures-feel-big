@@ -55,8 +55,8 @@ export default function BreathingExercise({ onFinish }) {
   return (
     <>
       <img
-        className={`danny-image ${grumpyDanny.isPlaceholder ? "grumpy-placeholder" : ""}`}
-        src={grumpyDanny.image}
+        className="danny-image"
+        src={grumpyDanny}
         alt="Danny the Dragon"
       />
       <p className="breath-prompt" aria-live="polite">

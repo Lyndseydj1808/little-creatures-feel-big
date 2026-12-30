@@ -33,7 +33,7 @@ export default function DragonBreaths() {
         )}
         <img
           className="danny-image"
-          src={calmDanny.image}
+          src={calmDanny}
           alt="Danny the Dragon smiling"
         />
         <Candles lit={0} />
@@ -66,8 +66,8 @@ export default function DragonBreaths() {
             breaths together.
           </h2>
           <img
-            className={`danny-image ${grumpyDanny.isPlaceholder ? "grumpy-placeholder" : ""}`}
-            src={grumpyDanny.image}
+            className="danny-image"
+            src={grumpyDanny}
             alt="Danny the Dragon feeling grumpy"
           />
           <Candles lit={TOTAL_BREATHS} />

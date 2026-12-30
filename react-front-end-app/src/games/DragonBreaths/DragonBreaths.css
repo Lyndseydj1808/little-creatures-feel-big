@@ -26,11 +26,6 @@
   border-radius: 12px;
 }
 
-/* PLACEHOLDER: makes happy Danny look gloomy until the real grumpy picture is ready */
-.grumpy-placeholder {
-  filter: grayscale(0.7) brightness(0.85);
-}
-
 .dragon-message {
   max-width: 700px;
   font-weight: 700;

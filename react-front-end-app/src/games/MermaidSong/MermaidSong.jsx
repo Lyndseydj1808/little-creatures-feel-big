@@ -4,7 +4,12 @@ import HomeButton from "../../components/HomeButton";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import MainGamesButton from "../../components/MainGamesButton";
 import useCurrentChild from "../../hooks/useCurrentChild";
-import { MAX_SONG_SECONDS, problemMessages, singers } from "./mermaidSongData";
+import {
+  MAX_SONG_SECONDS,
+  mermaidImage,
+  problemMessages,
+  singers,
+} from "./mermaidSongData";
 import useSong from "./useSong";
 import "./MermaidSong.css";
 
@@ -24,9 +29,11 @@ export default function MermaidSong() {
   if (allDone) {
     return (
       <div className="mermaid-song-container">
-        <div className="mermaid-picture" aria-hidden="true">
-          🧜‍♀️
-        </div>
+        <img
+          className="mermaid-picture"
+          src={mermaidImage}
+          alt="A smiling mermaid"
+        />
         <h1 className="mermaid-message">
           Thank you for your song{childName ? `, ${childName}` : ""}! 💜
         </h1>
@@ -49,9 +56,11 @@ export default function MermaidSong() {
 
       {(status === "empty" || status === "asking") && (
         <>
-          <div className="mermaid-picture" aria-hidden="true">
-            🧜‍♀️
-          </div>
+          <img
+            className="mermaid-picture"
+            src={mermaidImage}
+            alt="A mermaid with her hand to her ear, ready to listen"
+          />
           <p className="mermaid-message" role="status">
             {status === "asking"
               ? "Ask a grown-up to tap Allow!"
@@ -80,9 +89,11 @@ export default function MermaidSong() {
       {status === "recording" && (
         <>
           <Bubbles />
-          <div className="mermaid-picture listening" aria-hidden="true">
-            🧜‍♀️
-          </div>
+          <img
+            className="mermaid-picture listening"
+            src={mermaidImage}
+            alt="The mermaid listening to your song"
+          />
           <p className="mermaid-message" role="status">
             I'm listening! 🎶
           </p>
@@ -119,9 +130,8 @@ export default function MermaidSong() {
                 key={singer.id}
                 onClick={() => sing(singer)}
               >
-                <span className="singer-picture" aria-hidden="true">
-                  {singer.picture}
-                </span>
+                {/*the singer's name is written below, so screen readers can skip the picture*/}
+                <img className="singer-picture" src={singer.image} alt="" />
                 <span className="singer-name">{singer.name}</span>
                 <span>
                   {singingId === singer.id ? "🎵 Singing! 🎵" : singer.sounds}
