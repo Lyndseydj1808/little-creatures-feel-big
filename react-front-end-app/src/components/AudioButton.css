@@ -11,7 +11,12 @@
   margin: 0px;
 }
 
-.audio-button:hover {
+.audio-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.audio-button:hover:enabled {
   transform: scale(1.1);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }

@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
+import SoundContext from "../../context/SoundContext";
 import { breathSteps, grumpyDanny, TOTAL_BREATHS } from "./dragonBreathsData";
 
 //Runs the breaths one step at a time, then calls onFinish after the last one
@@ -6,6 +7,7 @@ export default function BreathingExercise({ onFinish }) {
   const [breathsDone, setBreathsDone] = useState(0);
   const [stepIndex, setStepIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const { playSound, stopSound } = useContext(SoundContext);
 
   const step = breathSteps[stepIndex];
   const isLastStep = stepIndex === breathSteps.length - 1;
@@ -18,8 +20,7 @@ export default function BreathingExercise({ onFinish }) {
   useEffect(() => {
     if (paused) return;
 
-    const sound = step.audio ? new Audio(step.audio) : null;
-    sound?.play().catch(() => {}); //the game still works if the browser blocks the sound
+    playSound(step.audio);
 
     const timer = setTimeout(() => {
       if (!isLastStep) {
@@ -35,9 +36,18 @@ export default function BreathingExercise({ onFinish }) {
     //runs when the step changes, the game is paused, or the child leaves the page
     return () => {
       clearTimeout(timer);
-      sound?.pause();
+      stopSound();
     };
-  }, [paused, step, stepIndex, isLastStep, breathsDone, onFinish]);
+  }, [
+    paused,
+    step,
+    stepIndex,
+    isLastStep,
+    breathsDone,
+    onFinish,
+    playSound,
+    stopSound,
+  ]);
 
   function togglePause() {
     if (!paused && step.name === "rest") {

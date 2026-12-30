@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import SoundContext from "../../context/SoundContext";
 import { MAX_SONG_SECONDS } from "./mermaidSongData";
 
 const SHORTEST_SONG_SECONDS = 0.3;
@@ -13,6 +14,7 @@ export default function useSong() {
   const [status, setStatus] = useState("empty");
   const [problem, setProblem] = useState(null); // "blocked" | "noMicrophone" | "tooQuiet"
   const [singingId, setSingingId] = useState(null); //which singer is singing right now
+  const { soundOn } = useContext(SoundContext);
 
   //refs hold things React doesn't need to draw on the screen
   const audioContext = useRef(null); //the browser's sound machine
@@ -20,6 +22,7 @@ export default function useSong() {
   const stopTimer = useRef(null);
   const song = useRef(null);
   const playing = useRef(null);
+  const volume = useRef(null);
   const onPage = useRef(false);
 
   const stopPlaying = useCallback(() => {
@@ -48,6 +51,11 @@ export default function useSong() {
       audioContext.current = null;
     };
   }, [finishRecording, stopPlaying]);
+
+  //the sound switch also works in the middle of a song
+  useEffect(() => {
+    if (volume.current) volume.current.gain.value = soundOn ? 1 : 0;
+  }, [soundOn]);
 
   function fail(reason) {
     setProblem(reason);
@@ -124,7 +132,10 @@ export default function useSong() {
     const sound = context.createBufferSource();
     sound.buffer = song.current;
     sound.playbackRate.value = singer.speed;
-    sound.connect(context.destination);
+    //the volume knob sits between the song and the speakers
+    volume.current = context.createGain();
+    volume.current.gain.value = soundOn ? 1 : 0;
+    sound.connect(volume.current).connect(context.destination);
     sound.onended = () => {
       playing.current = null;
       setSingingId(null);

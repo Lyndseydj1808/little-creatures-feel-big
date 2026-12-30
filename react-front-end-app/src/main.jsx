@@ -13,13 +13,16 @@ import React from 'react';
 import ReactDOM from 'react-dom/client'; // Must import from /client
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
+import SoundProvider from './context/SoundProvider';
 import './index.css';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
     <BrowserRouter>
-      <App />
+      <SoundProvider>
+        <App />
+      </SoundProvider>
     </BrowserRouter>
   </React.StrictMode>
 );

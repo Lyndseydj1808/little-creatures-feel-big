@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import BackButton from "../../components/BackButton";
 import { feelingFriendsQuestions } from "./feelingFriendsQuestions";
 import "./FeelingFriends.css";
@@ -14,6 +14,8 @@ import excitedAudio from "../../assets/audio/feelings/excited.mp3";
 import disappointedAudio from "../../assets/audio/feelings/disappointed.mp3";
 import AudioButton from "../../components/AudioButton";
 import useCurrentChild from "../../hooks/useCurrentChild.js";
+import useAutoPlay from "../../hooks/useAutoPlay";
+import SoundContext from "../../context/SoundContext";
 
 const feelingEmojis = {
   Happy: { emoji: "😊", audio: happyAudio },
@@ -43,6 +45,12 @@ export default function FeelingFriends() {
     shuffleArray(feelingFriendsQuestions),
   );
 
+  const { stopSound } = useContext(SoundContext);
+  const currentQuestion = questions[currentIndex];
+
+  //reads each question aloud once its picture is showing
+  useAutoPlay(imageLoaded ? currentQuestion?.questionAudio : null);
+
   //fallback protection in case of empty array
   if (questions.length === 0) {
     return (
@@ -51,8 +59,6 @@ export default function FeelingFriends() {
       </div>
     );
   }
-
-  const currentQuestion = questions[currentIndex];
 
   if (currentIndex >= questions.length) {
     /*logic to show end of game feedback */
@@ -86,6 +92,7 @@ export default function FeelingFriends() {
   }
 
   function handleAnswer(option) {
+    stopSound(); //in case the question is still being read
     if (option === currentQuestion.correctAnswer) {
       /*used an if statement to display feedback if child chooses correct answer */
       setScore(

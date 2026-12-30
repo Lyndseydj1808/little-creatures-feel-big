@@ -4,6 +4,7 @@ import logo from "../assets/images/lcfb-nav-image.webp";
 import "./NavBar.css";
 import { useContext, useState } from "react";
 import AuthContext from "../context/AuthContext";
+import SoundSwitch from "./SoundSwitch";
 
 export default function NavBar() {
   // tunes into the shared auth broadcast to read current login status
@@ -21,6 +22,7 @@ export default function NavBar() {
           />{" "}
         </Link>
       </header>
+      <SoundSwitch />
       <nav>
         <button
           className="hamburger-icon"

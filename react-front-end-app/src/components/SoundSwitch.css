@@ -1,0 +1,21 @@
+.sound-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 90px;
+  min-height: 48px; /* big enough to tap easily */
+  margin-left: auto; /* sits next to the menu instead of in the middle */
+  padding: 4px 12px;
+  background: var(--bg-lavender);
+  color: var(--text-dark);
+  border: 3px solid var(--text-dark);
+  border-radius: 16px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sound-switch:hover {
+  transform: scale(1.05);
+}

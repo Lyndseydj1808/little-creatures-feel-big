@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { creaturesArray } from "./creaturesData";
 import HomeButton from "../../components/HomeButton";
 import BackButton from "../../components/BackButton";
@@ -8,6 +8,8 @@ import MainGamesButton from "../../components/MainGamesButton";
 import shuffleArray from "../../utils/shuffleArray";
 import AudioButton from "../../components/AudioButton";
 import useCurrentChild from "../../hooks/useCurrentChild";
+import useAutoPlay from "../../hooks/useAutoPlay";
+import SoundContext from "../../context/SoundContext";
 
 export default function KindCreatures() {
   /*pass childName prop in */
@@ -21,6 +23,11 @@ export default function KindCreatures() {
   const currentCreature = shuffledCreatures[currentIndex];
 
   const childName = useCurrentChild()?.name;
+  const { playSound } = useContext(SoundContext);
+
+  //reads each question aloud once its picture is showing
+  useAutoPlay(imageLoaded ? currentCreature?.questionAudio : null);
+
   //fallback protection in case of empty array
   if(shuffledCreatures.length === 0) {
         return <div className="feeling-friends-container"><LoadingSpinner /></div>;
@@ -29,9 +36,7 @@ export default function KindCreatures() {
   function handleAnswer(option) {
     /*sets selection to option chosen by user */
     setSelection(option.affirmation);
-    const sound = new Audio(option.audio);
-    sound.play();
-
+    playSound(option.audio);
   }
 
   function nextCreature() {

@@ -3,6 +3,7 @@ import AudioButton from "../../components/AudioButton";
 import BackButton from "../../components/BackButton";
 import HomeButton from "../../components/HomeButton";
 import MainGamesButton from "../../components/MainGamesButton";
+import useAutoPlay from "../../hooks/useAutoPlay";
 import useCurrentChild from "../../hooks/useCurrentChild";
 import BreathingExercise, { Candles } from "./BreathingExercise";
 import {
@@ -14,9 +15,13 @@ import {
 } from "./dragonBreathsData";
 import "./DragonBreaths.css";
 
+//the breathing screen plays its own sounds, one for each step
+const screenAudio = { intro: introAudio, finished: finishAudio };
+
 export default function DragonBreaths() {
   const [screen, setScreen] = useState("intro"); // "intro" | "breathing" | "finished"
   const childName = useCurrentChild()?.name;
+  useAutoPlay(screenAudio[screen]);
 
   //useCallback keeps this the same function every render, so the breathing timer isn't restarted
   const handleFinish = useCallback(() => setScreen("finished"), []);
